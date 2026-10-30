@@ -1,0 +1,8 @@
+import { NextResponse } from "next/server";
+
+export const dynamic = "force-dynamic";
+
+/** Build id of the running deploy. The client polls this to spot a newer deploy and reload. */
+export function GET() {
+  return NextResponse.json({ build: process.env.NEXT_PUBLIC_BUILD_ID ?? "dev" }, { headers: { "Cache-Control": "no-store, max-age=0" } });
+}
