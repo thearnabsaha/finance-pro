@@ -41,7 +41,7 @@ export default async function Loans({ searchParams }: PageProps) {
             <TableBody>
               {rows.map(({ l, out, emisLeft, toPay, last, pct }) => (
                 <TableRow key={l.id}>
-                  <TableCell><div className="flex items-start justify-between gap-2"><div className="min-w-[10rem] max-w-[18rem] whitespace-normal"><div className="font-medium">{l.name}</div><div className="font-mono text-[11px] text-muted-foreground">{l.emi ? `${l.annualRate}% · EMI ₹${l.emi.toLocaleString("en-IN")} on ${l.emiDay}th · ends ${last ?? "—"}` : "informal · no schedule"}</div></div><LoanDialog loan={l} accounts={debitAccounts} /></div></TableCell>
+                  <TableCell><div className="flex items-start justify-between gap-2"><div className="min-w-[7rem] max-w-[10rem] whitespace-normal sm:max-w-[18rem]"><div className="font-medium">{l.name}</div><div className="font-mono text-[11px] text-muted-foreground">{l.emi ? `${l.annualRate}% · EMI ₹${l.emi.toLocaleString("en-IN")} on ${l.emiDay}th · ends ${last ?? "—"}` : "informal · no schedule"}</div></div><LoanDialog loan={l} accounts={debitAccounts} /></div></TableCell>
                   <TableCell className="hidden sm:table-cell text-right"><Dual inr={l.principal} eur={l.principal / r} /></TableCell>
                   <TableCell className="text-right"><Dual inr={out} eur={out / r} /></TableCell>
                   <TableCell className="hidden md:table-cell text-right font-mono">{l.emi ? emisLeft : "—"}</TableCell>
