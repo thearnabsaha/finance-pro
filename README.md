@@ -34,6 +34,8 @@ Neon Postgres via `@neondatabase/serverless` (HTTP driver, works on Vercel funct
 Accounts and loans are edited in the app (pencil buttons on Live balances and Loans, plus “+ Account” / “+ Loan”) or with the MCP tools `save_account`, `save_loan`, `set_emi_paid`.
 
 ## Login
+When `APP_PASSWORD` is set, every page and `/api/*` route needs a session. `/login` asks for a username (`APP_USERNAME`) and password (`APP_PASSWORD`); both are compared in constant time and only that exact pair is accepted (empty fields and any other combination get an error). The session is a signed (HS256, `SESSION_SECRET`), httpOnly, 30-day cookie, checked in `proxy.ts`. At most 5 failed attempts per IP per 15 minutes (per server instance). Public paths: `/login`, `/offline`, the manifest, icons, `sw.js`, and `/api/mcp`, which has its own bearer auth.
+
 ## Caching
 
 All tables are read in one round trip and kept in the Next data cache (tag `db`). Every write from the app or the MCP tools expires the tag, and the header Refresh button does too, so reads are fast and never stale for changes made through the app. Direct SQL edits show up after Refresh (or within 6 hours). Set `DB_DEBUG=1` to log each real database read.
@@ -76,7 +78,7 @@ Add it to a client:
 ## Deploy to Vercel
 1. Push this repo to GitHub (or run `vercel` from the CLI with a token: `npx vercel --token $VERCEL_TOKEN`).
 2. Import it in Vercel (Hobby is enough). The framework (Next.js) is auto-detected; `vercel.json` pins the region to `bom1`.
-3. Under Project → Settings → Environment Variables, add `DATABASE_URL` (Neon pooled string), `APP_PASSWORD`, `SESSION_SECRET` and `MCP_TOKEN`.
+3. Under Project → Settings → Environment Variables, add `DATABASE_URL` (Neon pooled string), `APP_USERNAME`, `APP_PASSWORD`, `SESSION_SECRET` and `MCP_TOKEN`.
 4. Run `npm run db:migrate` once against that database.
 5. Deploy, open `https://<domain>/login`, and install it from the browser menu ("Install app" / "Add to Home Screen").
 6. Add `https://<domain>/api/mcp` with the bearer token to your MCP client.
