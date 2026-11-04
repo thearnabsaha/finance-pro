@@ -9,7 +9,7 @@ import { RefreshButton } from "./refresh-button";
 import { MonthSwitcher } from "./month-switcher";
 import { RateControl } from "./rate-control";
 import { cn } from "@/lib/utils";
-import { logout } from "@/app/login/actions";
+import { logout } from "@/app/(app)/login/actions";
 
 export const NAV = [
   { href: "/", label: "Dashboard" },

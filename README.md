@@ -11,6 +11,9 @@ npm run dev                  # http://localhost:3000
 npm run build && npm start   # production
 ```
 
+## Landing page
+Signed-out visitors to `/` get a public marketing page (`app/(landing)/welcome`, served at `/` by a rewrite in `proxy.ts`; also reachable at `/welcome`). Signed in, `/` is the dashboard as before, so the PWA `start_url`, MCP and every link are unchanged. The installed PWA skips the landing page and opens `/login`. The preview uses invented sample numbers only and reads no data. The OG image is `public/og.png`.
+
 ## Pages
 Dashboard `/` · Expenses `/expenses` · Income `/income` · Balances and transfers `/balances` · Net worth `/net-worth` · Loans `/loans` · Budgets `/budgets`.
 Every page has a month switcher (`?m=yyyy-MM`). The CSV export is at `/api/export?kind=expense|income|transfers&m=yyyy-MM`.
