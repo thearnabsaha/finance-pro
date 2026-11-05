@@ -45,7 +45,7 @@ const FEATURES: { icon: React.ElementType; title: string; body: string; span?: s
         {[["Lunch", "Food", "−₹450"], ["Freelance", "Income", "+₹22,000"], ["Cab home", "Transport", "−₹310"]].map(([a, b, c]) => (
           <div key={a} className="flex items-center justify-between rounded-md border bg-background px-3 py-2">
             <span>{a} <span className="text-muted-foreground">· {b}</span></span>
-            <span className={cn("num", c.startsWith("+") && "text-positive")}>{c}</span>
+            <span className={cn("num", c.startsWith("+") && "text-emerald-700 dark:text-positive")}>{c}</span>
           </div>
         ))}
       </div>
@@ -54,7 +54,7 @@ const FEATURES: { icon: React.ElementType; title: string; body: string; span?: s
   {
     icon: Landmark, title: "Live balances",
     body: "Every bank, wallet and cash pile, updated by each entry and transfer. Net worth is always one glance away.",
-    visual: <p className="num mt-5 font-mono text-3xl font-semibold tracking-tight">₹8,42,300<span className="ml-2 align-middle text-xs font-normal text-positive">▲ 4.1%</span></p>,
+    visual: <p className="num mt-5 font-mono text-3xl font-semibold tracking-tight">₹8,42,300<span className="ml-2 align-middle text-xs font-normal text-emerald-700 dark:text-positive">▲ 4.1%</span></p>,
   },
   {
     icon: CreditCard, title: "Cards",
@@ -193,7 +193,7 @@ export default function Landing() {
             <div className="lp-marquee flex w-max gap-3">
               {[...TICKER, ...TICKER].map(([e, n, a], i) => (
                 <span key={i} aria-hidden={i >= TICKER.length} className="flex shrink-0 items-center gap-2 rounded-full border bg-background px-3.5 py-1.5 text-sm">
-                  <span aria-hidden>{e}</span>{n}<span className={cn("num font-mono text-xs text-muted-foreground", a.startsWith("+") && "text-positive")}>{a}</span>
+                  <span aria-hidden>{e}</span>{n}<span className={cn("num font-mono text-xs text-muted-foreground", a.startsWith("+") && "text-emerald-700 dark:text-positive")}>{a}</span>
                 </span>
               ))}
             </div>

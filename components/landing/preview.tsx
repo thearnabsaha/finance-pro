@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
  * EVERY number here is invented sample data. Nothing is read from the database.
  */
 const STATS = [
-  { label: "Income", inr: "₹1,48,000", eur: "€1,519.51", tone: "text-positive" },
+  { label: "Income", inr: "₹1,48,000", eur: "€1,519.51", tone: "text-emerald-700 dark:text-positive" },
   { label: "Expense", inr: "₹62,410", eur: "€640.76", tone: "" },
   { label: "Net worth", inr: "₹8,42,300", eur: "€8,647.84", tone: "" },
   { label: "Total debt", inr: "₹2,10,000", eur: "€2,156.06", tone: "text-destructive" },
