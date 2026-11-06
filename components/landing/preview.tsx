@@ -37,7 +37,7 @@ export function DashboardMock() {
           <span className="size-2.5 rounded-full bg-foreground/15" />
           <span className="size-2.5 rounded-full bg-foreground/15" />
         </div>
-        <div className="mx-auto hidden rounded-md bg-muted px-3 py-0.5 font-mono text-[10px] text-muted-foreground sm:block">finance-pro · dashboard</div>
+        <div className="mx-auto hidden rounded-md border bg-background px-3 py-0.5 font-mono text-[10px] text-muted-foreground sm:block">finance-pro · dashboard</div>
         <span className="ml-auto rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-muted-foreground sm:ml-0">Sample data</span>
       </div>
 
