@@ -67,16 +67,37 @@ Built in `lib/finance.ts › buildReminders` (dashboard card + MCP `get_reminder
 - Install hint (Android/desktop `beforeinstallprompt`, iOS "Add to Home Screen" tip), `viewport-fit=cover` with safe-area padding, and a bottom tab bar on mobile.
 
 ## MCP server (`/api/mcp`)
-This is a stateless Streamable HTTP MCP endpoint (official `@modelcontextprotocol/sdk`, JSON responses) that sits inside the app and needs `Authorization: Bearer $MCP_TOKEN`. In production it refuses all requests when `MCP_TOKEN` is unset.
+This is a stateless Streamable HTTP MCP endpoint (official `@modelcontextprotocol/sdk`, JSON responses) that sits inside the app. There are two ways to authenticate:
 
-Tools: `get_dashboard`, `list_expenses`, `list_income`, `add_expense`, `add_income`, `add_split_bill`, `quick_add`, `update_entry`, `delete_entry`, `get_balances`, `get_net_worth`, `list_transfers`, `add_transfer`, `get_budgets`, `set_budget`, `get_loans`, `loan_payoff`, `get_reminders`, `get_exchange_rate`, `set_exchange_rate`, `list_categories`, `refresh_data`, `save_account`, `save_loan`, `set_emi_paid` (25 tools; call `refresh_data` after editing the database directly). Outputs are markdown tables with INR and EUR.
+1. **OAuth 2.1** for hosted and desktop AI apps (ChatGPT, Claude, Gemini, Cursor, Muse and others). This follows the MCP authorization spec:
+   - Discovery:
+     - Without a token, `/api/mcp` answers `401` with `WWW-Authenticate: Bearer resource_metadata=…`.
+     - `/.well-known/oauth-protected-resource[/api/mcp]` serves the RFC 9728 protected-resource metadata.
+     - `/.well-known/oauth-authorization-server` serves the RFC 8414 server metadata.
+   - Client registration:
+     - RFC 7591 dynamic registration at `/api/oauth/register`.
+     - **Client ID Metadata Documents**, where the `client_id` is an https URL. Claude and ChatGPT use these.
+   - Sign-in and approval: `/oauth/authorize` uses the authorization code flow with **PKCE S256 only**. It checks the RFC 8707 `resource`, returns `iss` per RFC 9207, and matches loopback redirects on any port for CLI clients. On that page you sign in with `APP_USERNAME` / `APP_PASSWORD` and press Allow.
+   - Tokens: `/api/oauth/token` issues 1-hour access tokens and 60-day refresh tokens. Refresh tokens rotate: each one works once. `/api/oauth/revoke` implements RFC 7009, and revoking a token ends the whole connection.
+   - Storage: codes and tokens are random 256-bit values stored **only as SHA-256 hashes** in Postgres (`db/migrations/0002_oauth.sql`).
+   - Managing connections: the in-app page **Connect your AI** (`/connect`) lists connected apps with a Disconnect button and has setup steps for each client.
+   - Implementation: `lib/oauth.ts` and `lib/oauth-authorize.ts`. There are no extra dependencies or services.
+2. **Static bearer** `Authorization: Bearer $MCP_TOKEN` for Grok Bot and scripts. In production, if `MCP_TOKEN` is unset, the static bearer is refused and only OAuth tokens work.
+
+Tools: `get_dashboard`, `list_expenses`, `list_income`, `add_expense`, `add_income`, `add_split_bill`, `quick_add`, `update_entry`, `delete_entry`, `get_balances`, `get_net_worth`, `list_transfers`, `add_transfer`, `get_budgets`, `set_budget`, `get_loans`, `loan_payoff`, `get_reminders`, `get_exchange_rate`, `set_exchange_rate`, `list_categories`, `refresh_data`, `save_account`, `save_loan`, `set_emi_paid`. That is 25 tools; call `refresh_data` after editing the database directly. Outputs are markdown tables with INR and EUR. Tools carry MCP annotations: `get_*` and `list_*` tools are `readOnlyHint` and `delete_*` tools are `destructiveHint`, so ChatGPT and Claude only ask for confirmation on writes.
+
+Add it to a client. Use the URL `https://<your-domain>/api/mcp` with transport Streamable HTTP. The `/connect` page has the full steps.
+- **ChatGPT** (web): open Plugins and press **+**, then **Add custom MCP server**. Enter the URL, choose OAuth, Create, then sign in and Allow. You may need Developer mode turned on first.
+- **Claude** (claude.ai, which syncs to Desktop and mobile): go to Settings → Connectors → **Add custom connector**. Enter the URL, then Connect, sign in and Allow.
+- **Claude Code**: run `claude mcp add --transport http --scope user finance-pro <url>`, then `/mcp` → Authenticate.
+- **Gemini app** (personal US accounts only): go to Settings → Connected Apps → Custom apps → **Add a custom app**. Enter the URL, then sign in and Allow.
+- **Gemini CLI**: run `gemini mcp add --transport http --scope user finance-pro <url>`, then `/mcp auth finance-pro`.
+- **Cursor**: add `{"mcpServers":{"finance-pro":{"url":"<url>"}}}` to `~/.cursor/mcp.json`, then press Connect.
+- **Meta Muse**: in a chat, ask Muse to create a custom connector with its built-in connector feature for the URL (streamable HTTP, OAuth). If OAuth fails, give it `MCP_TOKEN` through its secure credentials prompt.
+- **Grok Bot and scripts**: use the URL plus the header `Authorization: Bearer <MCP_TOKEN>`.
+- **Stdio-only clients**: `{"command":"npx","args":["-y","mcp-remote","<url>"]}`.
 
 Test it locally: start the app (`npm run dev` or `npm start`), then run `node scripts/test-mcp.mjs http://localhost:3000`. Set `MCP_TOKEN=...` in your shell if the server has one. The test adds an entry and deletes it again, then adds a split bill, a budget and a rate change. Run it against demo data only.
-
-Add it to a client:
-- URL: `https://<your-domain>/api/mcp`, transport Streamable HTTP, header `Authorization: Bearer <MCP_TOKEN>`.
-- Generic JSON config: `{"mcpServers":{"finance":{"url":"https://<domain>/api/mcp","headers":{"Authorization":"Bearer <MCP_TOKEN>"}}}}`
-- Grok Bot: add a custom MCP connector with that URL and the bearer header.
 
 ## Deploy to Vercel
 1. Push this repo to GitHub (or run `vercel` from the CLI with a token: `npx vercel --token $VERCEL_TOKEN`).

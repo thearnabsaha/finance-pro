@@ -83,6 +83,17 @@ export function buildServer() {
   const server = new McpServer({ name: "finance-pro", version: "1.0.0" }, { instructions: "Arnab's ₹/€ finance tracker (Finance Pro, Postgres-backed). Amounts are shown in INR and EUR. Use list_categories and get_balances for valid category and account names before adding entries." });
   const repo = () => getRepo();
 
+  // Tool annotations (MCP spec) so clients like ChatGPT and Claude skip confirmation for reads and warn on deletes.
+  const READ = /^(get_|list_)|^loan_payoff$/;
+  const reg = server.registerTool.bind(server) as (...a: unknown[]) => unknown;
+  (server as unknown as { registerTool: (...a: unknown[]) => unknown }).registerTool = (name: unknown, config: unknown, cb: unknown) => {
+    const n = String(name);
+    const annotations = READ.test(n)
+      ? { readOnlyHint: true, openWorldHint: false }
+      : { readOnlyHint: false, destructiveHint: n.startsWith("delete_"), idempotentHint: n.startsWith("set_") || n === "refresh_data", openWorldHint: false };
+    return reg(name, { ...(config as object), annotations: { ...annotations, ...((config as { annotations?: object }).annotations ?? {}) } }, cb);
+  };
+
   server.registerTool("get_dashboard", { description: "Monthly summary: income, expenses (with and without loan EMIs), net worth, debt, top categories (loans excluded), reminders.", inputSchema: { month } }, wrap(async ({ month: m }) => {
     const f = await loadFinance(m ?? currentMonth());
     const r = f.rate;

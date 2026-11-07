@@ -20,6 +20,8 @@ export const NAV = [
   { href: "/loans", label: "Loans" },
   { href: "/budgets", label: "Budgets" },
 ];
+/** Settings-type pages: in the More and Menu dropdowns only, never in the inline nav. */
+export const EXTRA = [{ href: "/connect", label: "Connect AI" }];
 
 const link = "inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2.5 py-1 text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50";
 const active = "bg-muted text-foreground font-medium";
@@ -43,11 +45,11 @@ export function Navbar({ rate, source, auth = false, syncedAt = 0 }: { rate: num
             </Link>
           ))}
           <DropdownMenu>
-            <DropdownMenuTrigger data-hdr="more" className={cn(link, "gap-1 2xl:hidden", NAV.slice(4).some((n) => n.href === pathname) && active)}>
+            <DropdownMenuTrigger data-hdr="more" className={cn(link, "gap-1 2xl:hidden", [...NAV.slice(4), ...EXTRA].some((n) => n.href === pathname) && active)}>
               More <ChevronDown className="size-3.5" strokeWidth={1.5} />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-40">
-              {NAV.slice(4).map((n) => (
+              {[...NAV.slice(4), ...EXTRA].map((n) => (
                 <DropdownMenuItem key={n.href} asChild><Link href={`${n.href}${q}`}>{n.label}</Link></DropdownMenuItem>
               ))}
             </DropdownMenuContent>
@@ -63,7 +65,7 @@ export function Navbar({ rate, source, auth = false, syncedAt = 0 }: { rate: num
               <Button variant="ghost" size="icon" data-hdr="menu" aria-label="Menu"><Menu className="size-4" strokeWidth={1.5} /></Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
-              {NAV.map((n) => (
+              {[...NAV, ...EXTRA].map((n) => (
                 <DropdownMenuItem key={n.href} asChild><Link href={`${n.href}${q}`}>{n.label}</Link></DropdownMenuItem>
               ))}
               {auth && (

@@ -27,7 +27,16 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   applicationName: "Finance Pro",
   appleWebApp: { capable: true, title: "Finance Pro", statusBarStyle: "black-translucent", startupImage: SPLASH },
-  icons: { icon: [{ url: "/icons/icon-192.png", sizes: "192x192" }], apple: "/apple-touch-icon.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64" },
+      { url: "/icons/icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
   formatDetection: { telephone: false },
 };
 

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/app/theme";
 import { DashboardMock, PhoneMock } from "@/components/landing/preview";
 import { cn } from "@/lib/utils";
+import { WORKS_WITH } from "@/lib/connect-clients";
 
 const TITLE = "Finance Pro · every rupee, every euro, one ledger";
 const DESC = "A private ₹/€ money tracker: expenses and income, live balances, card dues, loans and EMIs, budgets, an iPhone app and an AI assistant that can log for you.";
@@ -110,7 +111,7 @@ const FEATURES: { icon: React.ElementType; title: string; body: string; span?: s
   {
     icon: Bot, title: "AI assistant via MCP", span: "sm:col-span-2 md:col-span-3",
     visual: <a href="#ai" className="mt-4 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline">See it in action <ArrowRight className="size-3.5" /></a>,
-    body: "Connect Claude, ChatGPT or any MCP client. 25 tools: log expenses, move money, check budgets, plan loan payoffs, by just asking.",
+    body: "Connect ChatGPT, Claude, Gemini, Cursor, Muse or any MCP client with a one-time OAuth sign-in. 25 tools: log expenses, move money, check budgets, plan loan payoffs, by just asking.",
   },
 ];
 
@@ -228,7 +229,14 @@ export default function Landing() {
               <div>
                 <p className="mb-4 font-mono text-[11px] uppercase tracking-widest text-white/60">AI assistant · MCP</p>
                 <h2 className="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-5xl">Just tell it what you spent.</h2>
-                <p className="mt-5 max-w-md text-white/70">Finance Pro speaks the Model Context Protocol. Point Claude, ChatGPT, Cursor or any MCP client at it, and your assistant can read and write your ledger with a private bearer token.</p>
+                <p className="mt-5 max-w-md text-white/70">Finance Pro speaks the Model Context Protocol. Add one URL to your assistant, sign in once with OAuth, and it can read and write your ledger. Disconnect any app whenever you like.</p>
+                <div className="mt-7">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-white/50">Works with</p>
+                  <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-sm font-medium text-white/90">
+                    {WORKS_WITH.map((n) => <li key={n}>{n}</li>)}
+                    <li className="text-white/50">any MCP client</li>
+                  </ul>
+                </div>
                 <div className="mt-7 flex flex-wrap gap-1.5">
                   {TOOLS.map((t) => <span key={t} className="rounded-md border border-white/15 px-2 py-1 font-mono text-[11px] text-white/75">{t}</span>)}
                   <span className="rounded-md border border-white/15 px-2 py-1 font-mono text-[11px] text-white/50">+10 more</span>

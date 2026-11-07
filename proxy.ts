@@ -5,8 +5,8 @@ import { SESSION_COOKIE, authEnabled, verifySession } from "@/lib/auth";
 const LANDING = "/welcome";
 
 /**
- * Single-user gate. Public: the landing page, /login, /offline, PWA assets, the OG image and
- * /api/mcp (own bearer auth). Signed in, "/" is the dashboard, exactly as before.
+ * Single-user gate. Public: the landing page, /login, /offline, PWA assets, the OG image,
+ * /api/mcp (own bearer/OAuth auth), the OAuth endpoints (/oauth/authorize has its own sign-in) and /.well-known. Signed in, "/" is the dashboard, exactly as before.
  */
 export async function proxy(req: NextRequest) {
   if (!authEnabled()) return NextResponse.next();
@@ -33,6 +33,6 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!login|offline|api/mcp|_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|icons/|splash/|landing/|apple-touch-icon.png|og.png|robots.txt|sitemap.xml).*)",
+    "/((?!login|offline|api/mcp|api/oauth|oauth/|\\.well-known/|_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|icons/|splash/|landing/|apple-touch-icon.png|og.png|robots.txt|sitemap.xml).*)",
   ],
 };
