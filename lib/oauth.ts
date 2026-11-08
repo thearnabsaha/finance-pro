@@ -151,8 +151,11 @@ async function fetchCimd(url: string): Promise<Client | null> {
     const doc = JSON.parse(text) as Record<string, unknown>;
     const redirects = Array.isArray(doc.redirect_uris) ? doc.redirect_uris.filter((x): x is string => typeof x === "string" && redirectUriValid(x)) : [];
     if (doc.client_id !== url || !redirects.length) return null;
+    // Public clients only (no private_key_jwt here). ChatGPT's document says private_key_jwt but also lists
+    // "none" in token_endpoint_auth_methods_supported, and uses "none" when that's all we advertise.
     const method = typeof doc.token_endpoint_auth_method === "string" ? doc.token_endpoint_auth_method : "none";
-    if (method !== "none") return null; // public CIMD clients only (no private_key_jwt here)
+    const supported = Array.isArray(doc.token_endpoint_auth_methods_supported) ? doc.token_endpoint_auth_methods_supported : [];
+    if (method !== "none" && !supported.includes("none")) return null;
     const name = typeof doc.client_name === "string" ? doc.client_name.slice(0, 100) : new URL(url).hostname;
     const uri = typeof doc.client_uri === "string" ? doc.client_uri.slice(0, 300) : null;
     await db()`INSERT INTO oauth_clients (client_id, client_name, client_uri, redirect_uris, token_endpoint_auth_method, kind, metadata, fetched_at)
