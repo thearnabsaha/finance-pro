@@ -63,9 +63,9 @@ export default async function ConnectPage() {
         <nav aria-label="Apps" className="-mx-4 mb-4 flex gap-1.5 overflow-x-auto px-4 pb-1">
           {CLIENTS.map((c) => <a key={c.id} href={`#${c.id}`} className="shrink-0 rounded-full border bg-card px-3 py-1.5 text-sm hover:bg-muted">{c.name.split(" (")[0].split(",")[0]}</a>)}
         </nav>
-        <div className="grid gap-3 lg:grid-cols-2">
+        <div className="grid gap-3 lg:grid-cols-2 [&>*]:min-w-0">
           {CLIENTS.map((c) => (
-            <article key={c.id} id={c.id} className="scroll-mt-28 rounded-xl border bg-card p-5">
+            <article key={c.id} id={c.id} className="min-w-0 scroll-mt-28 rounded-xl border bg-card p-5">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-semibold tracking-tight">{c.name}</h3>
                 <span className="rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{c.auth}</span>
