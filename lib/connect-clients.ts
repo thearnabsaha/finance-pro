@@ -78,4 +78,4 @@ export const CLIENTS: ClientGuide[] = [
   },
 ];
 
-export const WORKS_WITH = ["ChatGPT", "Claude", "Claude Code", "Gemini", "Gemini CLI", "Cursor", "VS Code", "Meta Muse", "Grok Bot"];
+export const WORKS_WITH = ["ChatGPT", "Claude", "Claude Code", "Gemini", "Gemini CLI", "Cursor", "VS Code", "Grok Bot"];
