@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRight, ArrowUpRight, Bot, CreditCard, Euro, Landmark, Lock, PiggyBank, ReceiptText, ShieldCheck, Smartphone, Sparkles, Wallet, Database,
+  ArrowRight, ArrowUpRight, Bot, CreditCard, Euro, Landmark, Lock, PiggyBank, ReceiptText, ShieldCheck, Smartphone, Wallet, Database,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/app/theme";
 import { DashboardMock, PhoneMock } from "@/components/landing/preview";
+import { AiSection } from "@/components/landing/ai-section";
 import { cn } from "@/lib/utils";
-import { WORKS_WITH } from "@/lib/connect-clients";
 
 const TITLE = "Finance Pro · every rupee, every euro, one ledger";
-const DESC = "A private ₹/€ money tracker: expenses and income, live balances, card dues, loans and EMIs, budgets, an iPhone app and an AI assistant that can log for you.";
+const DESC = "A private ₹/€ money tracker: expenses and income, live balances, card dues, loans and EMIs, budgets and an iPhone app. Connect it to ChatGPT, Claude, Gemini or Cursor and just ask about your money.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -115,8 +115,6 @@ const FEATURES: { icon: React.ElementType; title: string; body: string; span?: s
   },
 ];
 
-const TOOLS = ["add_expense", "add_income", "add_split_bill", "quick_add", "get_dashboard", "get_balances", "get_net_worth", "add_transfer", "get_budgets", "set_budget", "get_loans", "loan_payoff", "set_emi_paid", "get_reminders", "get_exchange_rate"];
-
 function Kicker({ children }: { children: React.ReactNode }) {
   return <p className="label-mono mb-4">{children}</p>;
 }
@@ -136,7 +134,7 @@ export default function Landing() {
           <nav className="ml-6 hidden items-center gap-1 text-sm text-muted-foreground md:flex">
             <a href="#features" className="rounded-full px-3 py-1.5 transition-colors hover:text-foreground">Features</a>
             <a href="#preview" className="rounded-full px-3 py-1.5 transition-colors hover:text-foreground">Preview</a>
-            <a href="#ai" className="rounded-full px-3 py-1.5 transition-colors hover:text-foreground">AI assistant</a>
+            <a href="#ai" className="rounded-full px-3 py-1.5 transition-colors hover:text-foreground">Connect AI</a>
           </nav>
           <div className="ml-auto flex items-center gap-1.5">
             <ThemeToggle />
@@ -222,40 +220,8 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* AI / MCP */}
-        <section id="ai" className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6">
-          <div className="lp-reveal overflow-hidden rounded-3xl border border-transparent bg-[#0b0b0b] text-white dark:border-white/10 dark:bg-[#0f0f0f]">
-            <div className="grid gap-10 p-7 sm:p-12 lg:grid-cols-[1fr_1.05fr] lg:p-16">
-              <div>
-                <p className="mb-4 font-mono text-[11px] uppercase tracking-widest text-white/60">AI assistant · MCP</p>
-                <h2 className="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-5xl">Just tell it what you spent.</h2>
-                <p className="mt-5 max-w-md text-white/70">Finance Pro speaks the Model Context Protocol. Add one URL to your assistant, sign in once with OAuth, and it can read and write your ledger. Disconnect any app whenever you like.</p>
-                <div className="mt-7">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-white/50">Works with</p>
-                  <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-sm font-medium text-white/90">
-                    {WORKS_WITH.map((n) => <li key={n}>{n}</li>)}
-                    <li className="text-white/50">any MCP client</li>
-                  </ul>
-                </div>
-                <div className="mt-7 flex flex-wrap gap-1.5">
-                  {TOOLS.map((t) => <span key={t} className="rounded-md border border-white/15 px-2 py-1 font-mono text-[11px] text-white/75">{t}</span>)}
-                  <span className="rounded-md border border-white/15 px-2 py-1 font-mono text-[11px] text-white/50">+10 more</span>
-                </div>
-              </div>
-              <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4 font-mono text-[13px] sm:p-5" aria-label="Sample conversation">
-                <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/50"><Sparkles className="size-3.5" /> Sample chat</div>
-                <div className="mt-4 space-y-3">
-                  <p className="ml-auto max-w-[85%] rounded-xl rounded-br-sm bg-white/10 px-3.5 py-2.5 font-sans text-sm">Paid ₹1,150 for dinner on my card, split with Sam.</p>
-                  <div className="rounded-lg border border-white/15 px-3 py-2 text-[11.5px] text-white/70">
-                    <span className="text-white">→ add_split_bill</span> {`{ amount: 1150, people: 2, account: "Demo Card" }`}
-                    <span className="mt-1 block text-[#00d294]">✓ saved · your share ₹575 · €5.90</span>
-                  </div>
-                  <p className="max-w-[90%] rounded-xl rounded-bl-sm bg-white/[0.06] px-3.5 py-2.5 font-sans text-sm text-white/85">Done. Food is now at 74% of this month’s budget, and your next EMI (₹9,250) is due in 3 days.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* AI / MCP: connect your AI */}
+        <AiSection />
 
         {/* iPhone + trust */}
         <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
@@ -303,7 +269,7 @@ export default function Landing() {
       <footer className="border-t px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-6 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground sm:flex-row">
           <span className="flex items-center gap-2"><span className="grid size-5 place-items-center rounded bg-primary text-[8px] text-primary-foreground">₹€</span>Finance Pro · {new Date().getFullYear()}</span>
-          <span className="flex gap-5"><a href="#features" className="hover:text-foreground">Features</a><a href="#ai" className="hover:text-foreground">AI</a><Link href="/login" className="hover:text-foreground">Log in</Link></span>
+          <span className="flex gap-5"><a href="#features" className="hover:text-foreground">Features</a><a href="#ai" className="hover:text-foreground">Connect AI</a><Link href="/login" className="hover:text-foreground">Log in</Link></span>
         </div>
       </footer>
     </div>
