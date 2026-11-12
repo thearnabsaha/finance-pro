@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/app/theme";
 import { DashboardMock, PhoneMock } from "@/components/landing/preview";
 import { AiSection } from "@/components/landing/ai-section";
+import { SocialIcons, SocialPills } from "@/components/landing/social";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Finance Pro · every rupee, every euro, one ledger";
@@ -135,6 +136,7 @@ export default function Landing() {
             <a href="#features" className="rounded-full px-3 py-1.5 transition-colors hover:text-foreground">Features</a>
             <a href="#preview" className="rounded-full px-3 py-1.5 transition-colors hover:text-foreground">Preview</a>
             <a href="#ai" className="rounded-full px-3 py-1.5 transition-colors hover:text-foreground">Connect AI</a>
+            <a href="#about" className="rounded-full px-3 py-1.5 transition-colors hover:text-foreground">About</a>
           </nav>
           <div className="ml-auto flex items-center gap-1.5">
             <ThemeToggle />
@@ -253,6 +255,22 @@ export default function Landing() {
           </div>
         </section>
 
+        {/* About */}
+        <section id="about" aria-labelledby="about-title" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-24 sm:px-6">
+          <div className="lp-reveal grid gap-8 rounded-3xl border bg-card p-6 sm:p-10 md:grid-cols-[auto_1fr] md:items-center md:gap-10 lg:p-14">
+            <div aria-hidden className="relative grid size-24 place-items-center rounded-2xl border bg-background font-mono text-2xl font-semibold tracking-tight sm:size-28">
+              AS
+              <span className="absolute -bottom-2 -right-2 grid size-9 place-items-center rounded-lg bg-primary font-mono text-[11px] text-primary-foreground">₹€</span>
+            </div>
+            <div>
+              <Kicker>About</Kicker>
+              <h2 id="about-title" className="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-5xl">Built by Arnab Saha.</h2>
+              <p className="mt-4 max-w-2xl text-pretty text-muted-foreground">Finance Pro is a personal project by Arnab Saha: a private rupee-and-euro ledger he designed and built end to end with Next.js, Postgres and MCP. Say hi or follow along:</p>
+              <div className="mt-6"><SocialPills /></div>
+            </div>
+          </div>
+        </section>
+
         {/* Final CTA */}
         <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
           <div className="lp-reveal relative isolate overflow-hidden rounded-3xl border bg-card px-6 py-16 text-center sm:py-24">
@@ -269,7 +287,7 @@ export default function Landing() {
       <footer className="border-t px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-6 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground sm:flex-row">
           <span className="flex items-center gap-2"><span className="grid size-5 place-items-center rounded bg-primary text-[8px] text-primary-foreground">₹€</span>Finance Pro · {new Date().getFullYear()}</span>
-          <span className="flex gap-5"><a href="#features" className="hover:text-foreground">Features</a><a href="#ai" className="hover:text-foreground">Connect AI</a><Link href="/login" className="hover:text-foreground">Log in</Link></span>
+          <span className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2"><a href="#features" className="hover:text-foreground">Features</a><a href="#ai" className="hover:text-foreground">Connect AI</a><a href="#about" className="hover:text-foreground">About</a><Link href="/login" className="hover:text-foreground">Log in</Link><SocialIcons className="-my-1" /></span>
         </div>
       </footer>
     </div>
