@@ -275,6 +275,8 @@ export async function exchangeCode(client: Client, form: URLSearchParams, origin
 }
 
 /** Refresh tokens rotate: each one works once and is replaced (OAuth 2.1 §4.3.1 for public clients). */
+const REFRESH_GRACE_S = 60;
+
 export async function refreshTokens(client: Client, form: URLSearchParams, origin: string): Promise<TokenOk | TokenErr> {
   const token = form.get("refresh_token") ?? "";
   if (!token) return { error: "invalid_request", error_description: "refresh_token is required" };
@@ -283,7 +285,16 @@ export async function refreshTokens(client: Client, form: URLSearchParams, origi
     WHERE t.token_hash = ${await sha256(token)} AND t.kind = 'refresh' AND t.revoked_at IS NULL AND t.expires_at > now()
       AND g.id = t.grant_id AND g.revoked_at IS NULL
     RETURNING g.id AS grant_id, g.client_id, g.scope`;
-  const row = rows[0];
+  let row = rows[0];
+  if (!row) {
+    // Retry grace: a client whose refresh response was lost in transit (proxies/egress gateways such
+    // as Muse's) retries with the token we just rotated. Accept it for REFRESH_GRACE_S after rotation,
+    // as long as the connection itself has not been revoked.
+    const again = await db()`SELECT g.id AS grant_id, g.client_id, g.scope FROM oauth_tokens t JOIN oauth_grants g ON g.id = t.grant_id
+      WHERE t.token_hash = ${await sha256(token)} AND t.kind = 'refresh' AND t.expires_at > now()
+        AND t.revoked_at > now() - make_interval(secs => ${REFRESH_GRACE_S}) AND g.revoked_at IS NULL`;
+    row = again[0];
+  }
   if (!row) return { error: "invalid_grant", error_description: "refresh token is invalid, expired or revoked" };
   if (row.client_id !== client.client_id) return { error: "invalid_grant", error_description: "refresh token was issued to another client" };
   return issue(String(row.grant_id), String(row.scope));

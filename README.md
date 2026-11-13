@@ -93,7 +93,7 @@ Add it to a client. Use the URL `https://<your-domain>/api/mcp` with transport S
 - **Gemini app** (personal US accounts only): go to Settings → Connected Apps → Custom apps → **Add a custom app**. Enter the URL, then sign in and Allow.
 - **Gemini CLI**: run `gemini mcp add --transport http --scope user finance-pro <url>`, then `/mcp auth finance-pro`.
 - **Cursor**: add `{"mcpServers":{"finance-pro":{"url":"<url>"}}}` to `~/.cursor/mcp.json`, then press Connect.
-- **Meta Muse**: in a chat, ask Muse to create a custom connector with its built-in connector feature for the URL (streamable HTTP, OAuth). If OAuth fails, give it `MCP_TOKEN` through its secure credentials prompt.
+- **Meta Muse**: in a chat, ask Muse to create a custom connector with its built-in connector feature for the URL (streamable HTTP, OAuth). If OAuth fails, give it `MCP_TOKEN` through its secure credentials prompt. The endpoint is lenient for hand-written clients: `Accept: application/json` alone is fine, GET returns 405 (stateless, no SSE stream), tool schemas leave out `$schema`/`exclusiveMinimum`, and a rotated refresh token can be retried once within 60 s.
 - **Grok Bot and scripts**: use the URL plus the header `Authorization: Bearer <MCP_TOKEN>`.
 - **Stdio-only clients**: `{"command":"npx","args":["-y","mcp-remote","<url>"]}`.
 

@@ -64,9 +64,11 @@ export const CLIENTS: ClientGuide[] = [
     steps: [
       "Paste the message below into a Muse chat.",
       "Approve the Finance Pro sign-in Muse shows you (sign in, Allow).",
-      "If the OAuth hop fails, ask Muse to use a bearer token instead and paste MCP_TOKEN into its secure credentials prompt, never into the chat.",
+      "Check it worked: ask Muse to list the Finance Pro tools. It should show 25.",
+      "If it reports a problem, ask Muse to remove the Finance Pro connector, then start again in a new chat. Remove the duplicate Muse entries under Connected apps on this page.",
+      "If the OAuth hop still fails, ask Muse to use a bearer token instead and paste MCP_TOKEN into its secure credentials prompt, never into the chat.",
     ],
-    snippet: (u) => `Create a custom connector using your built-in connector feature for my Finance Pro MCP server.\nURL: ${u}\nTransport: streamable HTTP. Auth: OAuth 2.1 (discovery + dynamic client registration).\nSave it as a reusable skill named Finance Pro.`,
+    snippet: (u) => `Create a custom connector using your built-in connector feature for my Finance Pro MCP server.\nURL: ${u}\nTransport: streamable HTTP. Auth: OAuth 2.1 (discovery + dynamic client registration).\nUse only the tools from tools/list. Then list the tools to confirm it works, and save it as a reusable skill named Finance Pro.`,
   },
   {
     id: "others", name: "VS Code, Windsurf, Codex, MCP Inspector and others", where: "any MCP client with remote HTTP + OAuth", auth: "OAuth or token", status: "expected",
