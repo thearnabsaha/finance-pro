@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 import { ReceiptShell } from "./receipt-shell";
 
-/** Thermal-printout card: straight edges, mono header, optional footer. */
-export function Receipt({ title, meta, children, className, footer, flush }: { title?: string; meta?: string; children: React.ReactNode; className?: string; footer?: React.ReactNode; flush?: boolean }) {
+/** Thermal-printout card: scalloped edges, mono header, optional barcode footer. */
+export function Receipt({ title, meta, children, className, barcode, footer, flush }: { title?: string; meta?: string; children: React.ReactNode; className?: string; barcode?: boolean; footer?: React.ReactNode; flush?: boolean }) {
   return (
     <ReceiptShell className={cn("my-2.5", flush ? "px-0" : "px-5", className)}>
       {(title || meta) && (
@@ -12,9 +12,10 @@ export function Receipt({ title, meta, children, className, footer, flush }: { t
         </div>
       )}
       {children}
-      {footer && (
+      {(footer || barcode) && (
         <div className="tear -mx-5 mt-5 px-5 pt-4">
           {footer}
+          {barcode && <div className="barcode mt-3" aria-hidden />}
         </div>
       )}
     </ReceiptShell>

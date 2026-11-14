@@ -96,7 +96,7 @@ export function AiSection() {
           {/* Heading */}
           <div className="mx-auto max-w-3xl text-center">
             <p className="font-mono text-[11px] uppercase tracking-widest text-white/55">Connect your AI · MCP</p>
-            <h2 id="ai-title" className="mt-4 text-balance text-[clamp(2.4rem,9vw,4.75rem)] font-semibold leading-[0.95] tracking-[-0.045em]">Bring your money into any AI.</h2>
+            <h2 id="ai-title" className="mt-4 text-balance text-[clamp(2.4rem,9vw,4.75rem)] font-semibold leading-[1.06] tracking-[-0.045em]">Bring your money into any AI.</h2>
             <p className="mx-auto mt-5 max-w-xl text-pretty text-white/70">Ask ChatGPT, Claude or Gemini about your spending, log an expense from Cursor, check a loan from your terminal. One URL, one sign-in, 25 tools.</p>
           </div>
 

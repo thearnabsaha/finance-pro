@@ -12,6 +12,7 @@ export function Footer({ mode, rate }: { mode: "demo" | "db"; rate: number }) {
           <div className="flex justify-between"><span>AI apps (MCP)</span><Link prefetch={false} className="text-foreground underline-offset-4 hover:underline" href="/connect">Connect your AI</Link></div>
           <div className="flex justify-between"><span>Export</span><span className="space-x-2"><Link prefetch={false} className="underline-offset-4 hover:underline" href="/api/export?kind=expense">Expenses</Link><Link prefetch={false} className="underline-offset-4 hover:underline" href="/api/export?kind=income">Income</Link><Link prefetch={false} className="underline-offset-4 hover:underline" href="/api/export?kind=transfers">Transfers</Link></span></div>
         </div>
+        <div className="barcode mt-4" aria-hidden />
       </ReceiptShell>
     </footer>
   );

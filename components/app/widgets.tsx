@@ -55,7 +55,7 @@ export function TierCard({ inr, eur, monthName }: { inr: number; eur: number; mo
   const t = tierFor(inr);
   const next = TIERS[TIERS.indexOf(t) + 1];
   return (
-    <Receipt title="Spender tier" meta={monthName} footer={<p className="label-mono text-center">{next ? `${fmtInr(next.min - inr)} more to unlock ${next.emoji} ${next.name}. Please don't.` : "Max tier reached. Legendary."}</p>}>
+    <Receipt title="Spender tier" meta={monthName} barcode footer={<p className="label-mono text-center">{next ? `${fmtInr(next.min - inr)} more to unlock ${next.emoji} ${next.name}. Please don't.` : "Max tier reached. Legendary."}</p>}>
       <div className="text-center">
         <div className="text-5xl">{t.emoji}</div>
         <p className="mt-2 text-xl font-semibold tracking-tight">{t.name}</p>

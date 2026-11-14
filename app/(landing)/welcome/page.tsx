@@ -6,6 +6,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/app/theme";
 import { DashboardMock, PhoneMock } from "@/components/landing/preview";
+import { MonthlyTicket } from "@/components/landing/ticket";
 import { AiSection } from "@/components/landing/ai-section";
 import { SocialIcons, SocialPills } from "@/components/landing/social";
 import { cn } from "@/lib/utils";
@@ -155,10 +156,10 @@ export default function Landing() {
               <span className="relative flex size-1.5"><span className="lp-ping absolute inset-0 rounded-full bg-positive" /><span className="relative size-1.5 rounded-full bg-positive" /></span>
               Private ₹/€ ledger
             </div>
-            <h1 className="mx-auto mt-7 max-w-5xl text-balance text-[clamp(2.9rem,12.5vw,7.25rem)] font-semibold leading-[0.92] tracking-[-0.045em]">
+            <h1 className="mx-auto mt-7 max-w-5xl text-balance text-[clamp(2.9rem,12.5vw,7.25rem)] font-semibold leading-[1.06] tracking-[-0.045em]">
               <span className="block">Every rupee.</span>
               <span className="block">Every euro.</span>
-              <span className="lp-ink block pb-[0.08em]">One quiet ledger.</span>
+              <span className="lp-ink -mb-[0.14em] block pb-[0.14em]">One quiet ledger.</span>
             </h1>
             <p className="lp-rise mx-auto mt-7 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg" style={{ animationDelay: "120ms" }}>
               Finance Pro keeps what you earn, spend, owe and own in one place, in rupees and euros. Live balances, card dues, loan EMIs and budgets, on your iPhone and in your AI assistant.
@@ -201,11 +202,30 @@ export default function Landing() {
           </div>
         </section>
 
+        {/* Monthly ticket */}
+        <section id="ticket" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-24 sm:px-6 sm:pt-32">
+          <div className="grid items-center gap-12 md:grid-cols-2">
+            <div className="lp-reveal min-w-0">
+              <Kicker>Monthly receipt</Kicker>
+              <h2 className="text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.035em] sm:text-6xl">Every month, printed like a ticket.</h2>
+              <p className="mt-5 max-w-md text-muted-foreground">Income, spends, dues, EMIs and what you saved, on one notched slip with a barcode at the bottom. The same receipt cards run through the whole app.</p>
+              <ul className="mt-6 space-y-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                <li>· Rupees first, euros alongside</li>
+                <li>· Tear line between totals and net worth</li>
+                <li>· One slip per month</li>
+              </ul>
+            </div>
+            <div className="lp-reveal flex min-w-0 justify-center md:justify-end">
+              <MonthlyTicket className="md:rotate-[1.5deg]" />
+            </div>
+          </div>
+        </section>
+
         {/* Features */}
         <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32">
           <div className="lp-reveal max-w-2xl">
             <Kicker>What it does</Kicker>
-            <h2 className="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl">The whole picture, printed clean.</h2>
+            <h2 className="text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.035em] sm:text-6xl">The whole picture, printed clean.</h2>
             <p className="mt-5 max-w-lg text-muted-foreground">Everything a personal ledger needs and nothing it doesn’t. Monochrome, quiet and fast.</p>
           </div>
           <div className="mt-14 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
@@ -275,7 +295,7 @@ export default function Landing() {
         <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
           <div className="lp-reveal relative isolate overflow-hidden rounded-3xl border bg-card px-6 py-16 text-center sm:py-24">
             <div aria-hidden className="lp-grid pointer-events-none absolute inset-0 -z-10 opacity-70" />
-            <h2 className="mx-auto max-w-3xl text-balance text-4xl font-semibold leading-[1] tracking-[-0.04em] sm:text-7xl">Your money, on one receipt.</h2>
+            <h2 className="mx-auto max-w-3xl text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.04em] sm:text-7xl">Your money, on one receipt.</h2>
             <p className="mx-auto mt-5 max-w-md text-muted-foreground">Already set up? Log in and pick up where you left off.</p>
             <Button asChild className="lp-cta mt-9 h-12 rounded-full px-8 text-base">
               <Link href="/login">Log in to Finance Pro <ArrowUpRight className="size-4" /></Link>
