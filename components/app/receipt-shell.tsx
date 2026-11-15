@@ -38,7 +38,7 @@ export function ReceiptShell({ className, children }: { className?: string; chil
     return () => ro.disconnect();
   }, []);
   return (
-    <div ref={ref} className={cn("receipt-shell relative isolate min-w-0 overflow-x-auto", !size && "bg-card", className)}>
+    <div ref={ref} className={cn("receipt-shell relative isolate min-w-0 overflow-x-clip", !size && "bg-card", className)}>
       {size && (
         <svg aria-hidden className="receipt-svg pointer-events-none absolute inset-0 -z-10" width={size.w} height={size.h} viewBox={`0 0 ${size.w} ${size.h}`}>
           <path d={receiptPath(size.w, size.h)} fill="var(--card)" stroke="none" />

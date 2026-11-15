@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Download, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -12,6 +13,9 @@ export function Pwa() {
   const [evt, setEvt] = useState<BIP | null>(null);
   const [ios, setIos] = useState(false);
   const [hidden, setHidden] = useState(true);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
     const BUILD = process.env.NEXT_PUBLIC_BUILD_ID ?? "dev";
@@ -82,7 +86,7 @@ export function Pwa() {
     localStorage.setItem(DISMISS_KEY, "1");
     setHidden(true);
   };
-  return (
+  const banner = (
     <div className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-md items-center gap-3 rounded-xl border bg-card px-3 py-2.5 shadow-md md:bottom-4">
       <Download className="size-4 shrink-0" strokeWidth={1.5} />
       <p className="flex-1 text-sm">
@@ -94,4 +98,7 @@ export function Pwa() {
       <Button variant="ghost" size="icon" className="size-7" aria-label="Dismiss" onClick={dismiss}><X className="size-4" /></Button>
     </div>
   );
+  // Same trap as BottomTabs: keep fixed bars out of the app-shell containing block on iOS.
+  if (!mounted) return banner;
+  return createPortal(banner, document.body);
 }

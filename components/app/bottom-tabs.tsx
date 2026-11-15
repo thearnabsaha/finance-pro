@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Landmark, LayoutDashboard, PiggyBank, Receipt, Wallet } from "lucide-react";
@@ -28,16 +29,29 @@ function useKeyboardOpen() {
   return open;
 }
 
-/** Mobile-only bottom tab bar (respects the home-indicator safe area). */
+/**
+ * Mobile-only bottom tab bar (respects the home-indicator safe area).
+ *
+ * Portaled to document.body so position:fixed is always relative to the viewport.
+ * Inside the app shell, iOS Safari often promotes that wrapper to a compositor layer
+ * (backdrop-filter on the sticky header, overflow/scroll) which creates a containing
+ * block — fixed then scrolls with the page. Blur lives on an inner layer so the fixed
+ * element itself has no backdrop-filter (another WebKit footgun).
+ */
 export function BottomTabs() {
   const pathname = usePathname();
   const kb = useKeyboardOpen();
   const sp = useSearchParams();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+
   if (pathname === "/login" || pathname === "/offline" || kb) return null;
   const q = sp.get("m") ? `?m=${sp.get("m")}` : "";
-  return (
-    <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
-      <ul className="mx-auto grid max-w-md grid-cols-5">
+
+  const nav = (
+    <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] md:hidden">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-background/95 backdrop-blur-md" />
+      <ul className="relative mx-auto grid max-w-md grid-cols-5">
         {TABS.map(({ href, label, icon: Icon }) => {
           const active = pathname === href;
           return (
@@ -53,4 +67,7 @@ export function BottomTabs() {
       </ul>
     </nav>
   );
+
+  if (!mounted) return nav;
+  return createPortal(nav, document.body);
 }
