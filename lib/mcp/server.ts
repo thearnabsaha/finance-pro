@@ -94,7 +94,7 @@ export function buildServer() {
     return reg(name, { ...(config as object), annotations: { ...annotations, ...((config as { annotations?: object }).annotations ?? {}) } }, cb);
   };
 
-  server.registerTool("get_dashboard", { description: "Monthly summary: income, expenses (with and without loan EMIs), net worth, debt, top categories (loans excluded), reminders.", inputSchema: { month } }, wrap(async ({ month: m }) => {
+  server.registerTool("get_dashboard", { description: "Monthly summary: income, expenses (with and without loan EMIs), net worth, debt, top categories (including loan EMIs, matching the Expenses total), reminders.", inputSchema: { month } }, wrap(async ({ month: m }) => {
     const f = await loadFinance(m ?? currentMonth());
     const r = f.rate;
     return text([
@@ -103,7 +103,7 @@ export function buildServer() {
         ["Income", both(f.totals.incInr, r)], ["Expenses", both(f.totals.expInr, r)], ["Expense except loan", both(f.totals.expInr - f.totals.loanInr, r)], ["Fixed expense", both(f.totals.fixedInr, r)], ["Saved", both(f.totals.incInr - f.totals.expInr, r)],
         ["Net worth", both(f.pos.netWorth, r)], ["Net worth ex-blocked", both(f.pos.netWorthExBlocked, r)], ["Total debt", both(f.pos.debt, r)],
       ]),
-      "### Expenses by category", table(["category", "₹", "€"], f.expByCat.map((c) => [c.name, fmtInr(c.inr), fmtEur(c.eur)])),
+      "### Expenses by category", table(["category", "₹", "€"], f.expByCatAll.map((c) => [c.name, fmtInr(c.inr), fmtEur(c.eur)])),
       "### Reminders", table(["level", "title", "detail"], f.reminders.map((x) => [x.level, x.title, x.detail])),
     ].join("\n\n"));
   }));

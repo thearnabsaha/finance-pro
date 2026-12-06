@@ -18,7 +18,7 @@ export async function LogPage({ kind, month }: { kind: EntryKind; month: string 
   const f = await loadFinance(month);
   const rows = kind === "expense" ? f.mExp : f.mInc;
   const all = kind === "expense" ? f.expenses : f.income;
-  const byCat = kind === "expense" ? f.expByCat : f.incByCat;
+  const byCat = kind === "expense" ? f.expByCatAll : f.incByCat;
   const accts = accountOptions(f);
   const months = [...new Set(all.map((e) => monthOf(e.date)))].sort().reverse();
   const title = kind === "expense" ? "Expense log" : "Income log";

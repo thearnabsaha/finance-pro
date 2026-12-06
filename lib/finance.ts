@@ -76,7 +76,11 @@ export async function loadFinance(month: string) {
 
   const group = (rows: Row[]) => {
     const m = new Map<string, { inr: number; eur: number }>();
-    rows.forEach((r) => { const v = m.get(r.category) ?? { inr: 0, eur: 0 }; m.set(r.category, { inr: v.inr + r.inr, eur: v.eur + r.eur }); });
+    rows.forEach((r) => {
+      const name = (r.category ?? "").trim() || "Uncategorized";
+      const v = m.get(name) ?? { inr: 0, eur: 0 };
+      m.set(name, { inr: v.inr + r.inr, eur: v.eur + r.eur });
+    });
     return [...m.entries()].map(([name, v]) => ({ name, ...v })).sort((a, b) => b.inr - a.inr);
   };
 
@@ -118,7 +122,7 @@ export async function loadFinance(month: string) {
       fixedInr: sum(mExp.filter(isFixedExpense), "inr"), fixedEur: sum(mExp.filter(isFixedExpense), "eur"), fixedCount: mExp.filter(isFixedExpense).length,
       expIndia: mExp.filter((e) => e.country === "India").reduce((a, e) => a + e.amount, 0),
       expGermany: mExp.filter((e) => e.country === "Germany").reduce((a, e) => a + e.amount, 0) },
-    expByCat: group(mExp.filter((e) => !isLoanExpense(e))), incByCat: group(mInc), balances, pos, history, budgetRows, reminders,
+    expByCat: group(mExp.filter((e) => !isLoanExpense(e))), expByCatAll: group(mExp), incByCat: group(mInc), balances, pos, history, budgetRows, reminders,
     fx: { source: "ECB reference rate (Frankfurter)", fallbackCount: [...mExp, ...mInc].filter((r) => r.rateFallback).length },
   };
 }
